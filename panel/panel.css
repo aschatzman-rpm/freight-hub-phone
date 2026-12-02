@@ -1,4 +1,4 @@
-/* Hub Panel (v4.37). Colors are the Hub's own: light = RPM brand, dark = Midnight. Follows Windows. */
+/* Hub Panel (v4.38). Colors are the Hub's own: light = RPM brand, dark = Midnight. Follows Windows. */
 :root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--soft:#eef1f5;--line:#d5dbe3;--ink:#16202b;--muted:#586472;--accent:#0076b3;--accent-ink:#fff;--accent-soft:#e2f0f8;--bad:#b3261e;--bad-soft:#fbe6e4;--warn:#8a5300;--warn-soft:#fdf0d8;--ok:#17703f;--ok-soft:#e1f3e8;--go:#1a5ea8;--go-soft:#e3edf9;
   --k:1;--sp:1;--fs:calc(15px * var(--k));--gap:calc(10px * var(--sp))}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1218;--panel:#171b23;--soft:#1f242e;--line:#2a303b;--ink:#e8ebf1;--muted:#9aa3b2;--accent:#3d9be0;--accent-ink:#06121d;--accent-soft:#132a40;--bad:#ff6b7f;--bad-soft:#3a1a21;--warn:#f5b25c;--warn-soft:#2e2210;--ok:#5fd39a;--ok-soft:#10291d;--go:#8fb3e8;--go-soft:#1b2b42}}
@@ -12,7 +12,9 @@ button{cursor:pointer}
 #app{height:100%;display:flex;flex-direction:column;min-width:0}
 .grow{flex:1}
 .hint{color:var(--muted);font-size:max(10px,calc(12.5px * var(--k)))}
-.top{display:flex;align-items:center;gap:8px;padding:calc(7px * var(--sp)) 10px;background:var(--panel);border-bottom:2px solid var(--accent);min-height:0;flex:none;padding-left:max(10px,env(titlebar-area-x,0px))}
+.top{display:flex;align-items:center;gap:8px;padding:calc(7px * var(--sp)) 10px;background:var(--panel);border-bottom:2px solid var(--accent);min-height:0;flex:none}
+/* the top bar moves the window when Edge hides its own title bar; the buttons in it still click */
+.top{-webkit-app-region:drag;app-region:drag}.top button,.top input,.top a{-webkit-app-region:no-drag;app-region:no-drag}
 .ttl{font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .sync{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:max(10px,calc(12.5px * var(--k)));min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}.dot.bad{background:var(--warn)}
@@ -94,3 +96,12 @@ body[data-mode="mini"] .top .sync,body[data-mode="mini"] .top .ib[data-a="settin
 .next{border:0;background:none;text-align:left;padding:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 @media (prefers-reduced-motion:no-preference){.lrow,.btn{transition:background .12s}}
+.pair{-webkit-app-region:drag;app-region:drag}.pair button,.pair input{-webkit-app-region:no-drag;app-region:no-drag}
+/* v4.38: the manager offer */
+.oftext{white-space:pre-wrap;font:calc(13.5px * var(--k))/1.45 Consolas,"Courier New",monospace;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;user-select:text;overflow-wrap:anywhere}
+.segs{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:7px;overflow:hidden;vertical-align:middle}
+.segs button{border:0;background:var(--panel);padding:3px 9px;font-weight:600}.segs button.on{background:var(--ink);color:var(--bg)}
+.note{border-radius:7px;padding:6px 9px;margin-bottom:6px;font-size:max(10px,calc(13px * var(--k)))}.note.warn{background:var(--warn-soft);color:var(--warn)}.note.bad{background:var(--bad-soft);color:var(--bad)}
+.picked{border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--panel)}
+.sw.wide{grid-column:1/-1}.form.ask{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px}.form.ask .acts,.form.ask p{grid-column:1/-1}
+#ofHits{display:flex;flex-direction:column;gap:4px;margin-top:4px}

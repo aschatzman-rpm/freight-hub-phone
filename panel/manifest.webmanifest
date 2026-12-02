@@ -6,7 +6,6 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
   "launch_handler": { "client_mode": "focus-existing" },
   "background_color": "#0f1218",
   "theme_color": "#171b23",
@@ -17,6 +16,7 @@
   ],
   "shortcuts": [
     { "name": "Active loads", "url": "./?go=loads" },
+    { "name": "New manager offer", "url": "./?go=offer" },
     { "name": "Notepad", "url": "./?go=notes" },
     { "name": "Reminders", "url": "./?go=rem" }
   ]
