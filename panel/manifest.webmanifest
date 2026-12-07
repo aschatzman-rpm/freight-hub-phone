@@ -14,7 +14,11 @@
     { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "../icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "file_handlers": [
+    { "action": "./?go=add", "accept": { "application/pdf": [".pdf"] }, "launch_type": "single-client" }
+  ],
   "shortcuts": [
+    { "name": "Add a load", "url": "./?go=add" },
     { "name": "Active loads", "url": "./?go=loads" },
     { "name": "New manager offer", "url": "./?go=offer" },
     { "name": "Notepad", "url": "./?go=notes" },

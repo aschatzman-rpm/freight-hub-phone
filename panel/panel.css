@@ -1,4 +1,4 @@
-/* Hub Panel (v4.38.1). Colors are the Hub's own: light = RPM brand, dark = Midnight. Follows Windows. */
+/* Hub Panel (v4.39). Colors are the Hub's own: light = RPM brand, dark = Midnight. Follows Windows. */
 :root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--soft:#eef1f5;--line:#d5dbe3;--ink:#16202b;--muted:#586472;--accent:#0076b3;--accent-ink:#fff;--accent-soft:#e2f0f8;--bad:#b3261e;--bad-soft:#fbe6e4;--warn:#8a5300;--warn-soft:#fdf0d8;--ok:#17703f;--ok-soft:#e1f3e8;--go:#1a5ea8;--go-soft:#e3edf9;
   --k:1;--sp:1;--fs:calc(15px * var(--k));--gap:calc(10px * var(--sp))}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1218;--panel:#171b23;--soft:#1f242e;--line:#2a303b;--ink:#e8ebf1;--muted:#9aa3b2;--accent:#3d9be0;--accent-ink:#06121d;--accent-soft:#132a40;--bad:#ff6b7f;--bad-soft:#3a1a21;--warn:#f5b25c;--warn-soft:#2e2210;--ok:#5fd39a;--ok-soft:#10291d;--go:#8fb3e8;--go-soft:#1b2b42}}
@@ -26,10 +26,10 @@ button{cursor:pointer}
 .tabs button{border:0;background:none;padding:calc(8px * var(--sp)) 11px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .tabs .ic{display:none}
-.tabs.compact{order:3;border-bottom:0;border-top:1px solid var(--line);justify-content:space-around;padding:2px 4px}
-.tabs.compact button{flex-direction:column;gap:0;padding:4px 8px;border-bottom:0;border-top:2px solid transparent;font-size:11.5px}
-.tabs.compact button.on{border-top-color:var(--accent)}
-.tabs.compact .ic{display:block;font-size:16px}
+.tabs.m-compact{order:3;border-bottom:0;border-top:1px solid var(--line);justify-content:space-around;padding:2px 4px}
+.tabs.m-compact button{flex-direction:column;gap:0;padding:4px 8px;border-bottom:0;border-top:2px solid transparent;font-size:11.5px}
+.tabs.m-compact button.on{border-top-color:var(--accent)}
+.tabs.m-compact .ic{display:block;font-size:16px}
 .main{flex:1;min-height:0;overflow:auto;padding:var(--gap);display:flex;flex-direction:column;gap:var(--gap);min-width:0}
 .pane{min-width:0;min-height:0}
 .pane.list{display:flex;flex-direction:column;gap:4px}
@@ -143,3 +143,34 @@ body[data-mode="mini"] .top .sync,body[data-mode="mini"] .top .ib[data-a="settin
 /* narrow panel: the label sits above its row, and the form goes above the open offers */
 @media (max-width:700px){.cols.two.ofcols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.oft tr{grid-template-columns:minmax(0,1fr)}.oft th{border-top:1px solid var(--line);padding-bottom:0}.oft td{border-top:0;padding-top:2px}}
+
+/* v4.39: Add load with a rate con, Matches on a load, the Hub's own message when it says no */
+.addwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--gap);align-items:start}
+body[data-mode="wide"] .addwrap,body[data-mode="split"] .addwrap{grid-template-columns:minmax(0,2fr) minmax(240px,1fr)}
+.addmain,.addside{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.rcdrop.on{border-color:var(--accent);background:var(--accent-soft)}
+.inp.fromrc{border-color:var(--ok);background:var(--ok-soft)}
+.inp.bad{border-color:var(--bad)}
+.rctag{color:var(--ok);font-weight:700}
+.errt{color:var(--bad);font-size:max(10px,calc(12.5px * var(--k)));flex-basis:100%;text-align:center}
+.fl .errt{text-align:left}
+.negv{color:var(--bad)}
+.rcrows{display:grid;gap:2px}
+.rcrow{display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:8px;padding:2px 0;border-top:1px solid var(--line)}
+.rcrow b{color:var(--muted);font-weight:600}
+.rcstop{display:flex;gap:8px;align-items:flex-start;padding:4px 0;border-top:1px solid var(--line)}
+.rcchk{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
+.rcchk>b{flex:none;width:1.3em;height:1.3em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8em;background:var(--soft);color:var(--muted)}
+.rcchk.ok>b{background:var(--ok-soft);color:var(--ok)}.rcchk.w>b{background:var(--warn-soft);color:var(--warn)}.rcchk.r>b{background:var(--bad-soft);color:var(--bad)}.rcchk.i>b{background:var(--go-soft);color:var(--go)}
+.rccard .acts{margin-top:8px}
+.tw{overflow-x:auto;max-width:100%}
+.rct{border-collapse:collapse;width:100%;font-size:max(10px,calc(13px * var(--k)))}
+.rct th,.rct td{text-align:left;padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
+.rct th{color:var(--muted);font-weight:600}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.mtrow{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.mtrow .g{display:flex;flex-direction:column;gap:1px}
+.mtrow .acts{flex:1 1 220px;justify-content:flex-end}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.offcard{max-width:480px;margin:auto}
+.st.said{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
