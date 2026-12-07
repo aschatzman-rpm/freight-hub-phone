@@ -1,4 +1,4 @@
-/* Hub Panel (v4.38). Colors are the Hub's own: light = RPM brand, dark = Midnight. Follows Windows. */
+/* Hub Panel (v4.38.1). Colors are the Hub's own: light = RPM brand, dark = Midnight. Follows Windows. */
 :root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--soft:#eef1f5;--line:#d5dbe3;--ink:#16202b;--muted:#586472;--accent:#0076b3;--accent-ink:#fff;--accent-soft:#e2f0f8;--bad:#b3261e;--bad-soft:#fbe6e4;--warn:#8a5300;--warn-soft:#fdf0d8;--ok:#17703f;--ok-soft:#e1f3e8;--go:#1a5ea8;--go-soft:#e3edf9;
   --k:1;--sp:1;--fs:calc(15px * var(--k));--gap:calc(10px * var(--sp))}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1218;--panel:#171b23;--soft:#1f242e;--line:#2a303b;--ink:#e8ebf1;--muted:#9aa3b2;--accent:#3d9be0;--accent-ink:#06121d;--accent-soft:#132a40;--bad:#ff6b7f;--bad-soft:#3a1a21;--warn:#f5b25c;--warn-soft:#2e2210;--ok:#5fd39a;--ok-soft:#10291d;--go:#8fb3e8;--go-soft:#1b2b42}}
@@ -105,3 +105,41 @@ body[data-mode="mini"] .top .sync,body[data-mode="mini"] .top .ib[data-a="settin
 .picked{border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--panel)}
 .sw.wide{grid-column:1/-1}.form.ask{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px}.form.ask .acts,.form.ask p{grid-column:1/-1}
 #ofHits{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+/* v4.38.1: Submit an offer, laid out like the Hub's form */
+.cols.two.ofcols{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.ofm .offg{display:flex;flex-direction:column;gap:4px}
+.ofcar{position:relative}
+.golist{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.28);max-height:min(320px,50vh);overflow:auto;margin-top:2px}
+.golist[hidden]{display:none}
+.golist button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:6px 9px}
+.golist button:last-child{border-bottom:0}.golist button.hi,.golist button:hover{background:var(--accent-soft)}
+.golist .s{display:block;color:var(--muted);font-size:max(10px,calc(12px * var(--k)))}
+.hint.pad{padding:8px}
+.ofbdg{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:4px}
+.ofload{margin-top:6px}.ofload>span{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ck2{display:flex;gap:6px;align-items:baseline;padding:4px 6px;border-bottom:1px solid var(--line);color:var(--ink);font-size:var(--fs)}
+.ck2.inl{display:inline-flex;border:0;padding:0;color:var(--muted);font-size:inherit}
+.oflds{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:2px 8px;background:var(--accent-soft);color:var(--ink);font-size:max(10px,calc(13px * var(--k)));overflow-wrap:anywhere}
+.chip .lk{text-decoration:none;color:var(--muted)}
+.ofpk{margin-top:5px;border:1px solid var(--line);border-radius:8px;padding:6px}
+.ofpkl{max-height:min(240px,40vh);overflow:auto;margin-top:5px;display:flex;flex-direction:column}
+.ofpkl .btn{align-self:flex-start;margin-top:6px}
+.oflane{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:6px}.oflane>.hint{grid-column:1/-1}
+.oft{width:100%;border-collapse:collapse;margin-top:8px}
+.oft th,.oft td{border-top:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:middle}
+.oft th{width:34%;min-width:120px;font-weight:600;color:var(--muted);font-size:max(10px,calc(12.5px * var(--k)))}
+.oft td{display:flex;flex-wrap:wrap;gap:5px;align-items:center;color:var(--ink)}
+.oft td .inp{flex:0 1 auto}
+.oft tr{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr)}.oft tbody{display:block}.oft{display:block}
+.oft th{width:auto}
+.w80{width:80px}.w110{width:110px}.w120{width:120px}.w150{width:150px}.w170{width:170px}.w190{width:190px}.w240{width:240px}
+.inp.w80,.inp.w110,.inp.w120,.inp.w150,.inp.w170,.inp.w190,.inp.w240{max-width:100%}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.ofprev{margin-top:8px}.ofprev summary{font-weight:700;cursor:pointer}
+.offoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.offoot .hint.l{margin-right:auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* narrow panel: the label sits above its row, and the form goes above the open offers */
+@media (max-width:700px){.cols.two.ofcols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.oft tr{grid-template-columns:minmax(0,1fr)}.oft th{border-top:1px solid var(--line);padding-bottom:0}.oft td{border-top:0;padding-top:2px}}

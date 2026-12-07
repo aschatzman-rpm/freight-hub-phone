@@ -1,5 +1,14 @@
-/* Hub Panel offer rules (v4.38). COPIED FROM THE HUB APP WHEN THIS WAS BUILT: don't edit here. Source: the V45-CORE block and v40Phone in Hub App v4.38.html. */
+/* Hub Panel offer rules and carrier search (v4.38.1). COPIED FROM THE HUB APP WHEN THIS WAS BUILT: don't edit here.
+   Source in Hub App v4.38.1.html: the V45-CORE block, v40Phone, baseKey0, lev, carrierSearch, v45CarByNum, v45CarHits and EQUIP.
+   The few lines marked PANEL are the only ones written for the panel: they hand the Hub's search the list the Hub shared. */
 window.FHCore = (function () {
+/* PANEL */ let PIDX = { list: [] }; const carrierSearchIndex = () => PIDX; const rpmHas = () => false; const RPMR = { list: [] }; const HW = {}; const rpmOnlyCarrier = () => null; const findCarrier = () => null; const tcase = x => x;
+
+const baseKey0 = n => String(n || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(l ?l ?c|inc|incorporated|corp|corporation|co|company|ltd|limited|lp|the)\b/g, ' ').replace(/\s+/g, '').trim();
+/* PANEL */ const baseKey = baseKey0; const carrierKey = baseKey0;
+
+function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
 
 function v40Phone(s) {
   const t = String(s == null ? '' : s).trim(); if (!t) return t;
@@ -75,5 +84,31 @@ function v45Marks(rows) { let e = 0, c = 0, last = ''; rows.forEach(r => { if (r
 function v45RateList(rows, todayISO, showApproved) { const cut = (() => { const d = new Date(todayISO + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 14); return d.toISOString().slice(0, 10); })();
   return rows.filter(r => (r.flag || (r.kwik && r.deliv && r.deliv >= cut && r.deliv <= todayISO)) && (showApproved || !r.confirmed)).sort((a, b) => String(b.deliv || '').localeCompare(String(a.deliv || ''))); }
 
-return { v40Phone: v40Phone, v45FxRates: v45FxRates, v45ToUsd: v45ToUsd, v45Gap: v45Gap, v45Usd: v45Usd, v45CargoText: v45CargoText, v45Mdy: v45Mdy, v45Ran: v45Ran, v45OfferText: v45OfferText, v45EmptyText: v45EmptyText };
+function carrierSearch(q, n = 12) {
+  q = String(q || '').trim(); if (q.length < 2) return []; const ql = q.toLowerCase(); const qd = q.replace(/\D/g, ''); const qk = baseKey(q); const out = [];
+  const isDigits = /^[\d\s().+-]+$/.test(q) && qd.length >= 3; const isMail = /@/.test(q);
+  for (const x of carrierSearchIndex().list) { let s = 0, why = '';
+    const hit = (sc, w) => { if (sc > s) { s = sc; why = w; } };
+    x.names.forEach((nm, i) => { const l = nm.toLowerCase(); if (l.startsWith(ql)) hit(100 - i, i ? 'also written “' + nm + '”' : ''); else if (l.includes(' ' + ql) || l.includes(ql)) hit(80 - i, i ? 'also written “' + nm + '”' : ''); });
+    if (!s && qk.length >= 4) { const k = x.c.k; if (k.includes(qk)) hit(60, ''); else if (qk.length >= 5 && typeof lev === 'function') { for (const w of [k.slice(0, qk.length), k.slice(0, qk.length + 1)]) if (lev(qk, w) <= (qk.length >= 8 ? 2 : 1)) { hit(45, 'spelled like ' + x.c.name); break; } } }
+    if (isDigits) { const zz = v => String(v || '').replace(/\D/g, '').replace(/^0+/, ''); const qz = qd.replace(/^0+/, '');
+      if (zz(x.mc) && zz(x.mc) === qz) hit(120, 'MC ' + x.mc); else if (zz(x.dot) && zz(x.dot) === qz) hit(118, 'DOT ' + x.dot); else if (qz.length >= 4 && (zz(x.mc).startsWith(qz) || zz(x.dot).startsWith(qz))) hit(70, zz(x.mc).startsWith(qz) ? 'MC ' + x.mc : 'DOT ' + x.dot);
+      if (qd.length >= 4) for (const p of x.people) { const pd = String(p.phone || '').replace(/\D/g, ''); if (pd && pd.includes(qd)) { hit(110, 'phone ' + p.phone + (p.name ? ', ' + p.name : '')); break; } } }
+    if (isMail || ql.length >= 3) for (const p of x.people) { if (p.email && p.email.toLowerCase().includes(ql)) { hit(isMail ? 105 : 50, 'email ' + p.email); break; } }
+    if (!isDigits && ql.length >= 3) { for (const p of x.people) if (p.name && p.name.toLowerCase().split(/\s+/).some(w => w.startsWith(ql))) { hit(55, 'contact ' + p.name + (p.role ? ' (' + p.role + ')' : '')); break; }
+      if (x.scac && x.scac.toLowerCase() === ql) hit(115, 'SCAC ' + x.scac); if (x.home && x.home.toLowerCase().includes(ql)) hit(40, 'home ' + x.home); }
+    if (s) out.push({ c: x.c, why, s: s + Math.min(x.c.count || 0, 60) / 10 }); }
+  if (rpmHas() && out.length < n && !isDigits && ql.length >= 3) { const have = new Set(out.map(o => o.c.k)); for (const o of RPMR.list) { if (out.length >= n * 2) break; if (have.has(o.ck)) continue; if (o.name.toLowerCase().includes(ql) || (qk && o.base.includes(qk))) { const c = rpmOnlyCarrier(o.name); if (c) out.push({ c, why: 'RPM network', s: 20 }); } } }
+  return out.sort((a, b) => b.s - a.s).slice(0, n);
+}
+
+function v45CarByNum(kind, n) { n = String(n || '').replace(/^0+/, ''); if (!n) return []; const out = []; const z = v => String(v || '').replace(/\D/g, '').replace(/^0+/, '');
+  for (const x of carrierSearchIndex().list) { const mcs = String(x.mc || '').split(/[\/,;\s]+/).map(z); if ((kind !== 'dot' && mcs.includes(n)) || (kind !== 'mc' && z(x.dot) === n)) out.push({ c: x.c, why: (kind !== 'dot' && mcs.includes(n) ? 'MC ' : 'DOT ') + n }); }
+  if (!out.length && HW.byMc) { const h = (kind !== 'dot' && HW.byMc.get(n)) || (kind !== 'mc' && HW.byDot && HW.byDot.get(n)); if (h) { const nm = tcase(h.legal || ''); if (nm) out.push({ c: findCarrier(nm) || { name: nm, k: carrierKey(nm) }, why: 'Highway · ' + (HW.byMc.get(n) === h ? 'MC ' : 'DOT ') + n }); } }
+  return out.slice(0, 8); }
+
+function v45CarHits(q, n) { const K = v45QKind(q); if (K.k === 'mc' || K.k === 'dot' || K.k === 'num') { const a = v45CarByNum(K.k === 'num' ? '' : K.k, K.v); if (a.length) return a; } return carrierSearch(q, n || 8); }
+
+return { v40Phone: v40Phone, v45FxRates: v45FxRates, v45ToUsd: v45ToUsd, v45Gap: v45Gap, v45Usd: v45Usd, v45CargoText: v45CargoText, v45Mdy: v45Mdy, v45Ran: v45Ran, v45OfferText: v45OfferText, v45EmptyText: v45EmptyText,
+  v45Digits: v45Digits, v45QKind: v45QKind, lev: lev, baseKey: baseKey0, search: v45CarHits, setIndex: function (list) { PIDX = { list: list || [] }; }, equip: ["Van", "Reefer", "Flatbed", "Power Only"] };
 })();
